@@ -1,4 +1,4 @@
-const CACHE='crosspath-learning-v10-editorial-dynamics';const SHELL=['./','index.html','portfolio.html','learn.html','favicon.svg','manifest.webmanifest','media/crosspath-world-preview.webp'];
+const CACHE='crosspath-learning-v11-fieldwork';const SHELL=['./','index.html','portfolio.html','learn.html','favicon.svg','manifest.webmanifest','media/crosspath-world-preview.webp','media/crosspath-flight-preview.webp','media/crosspath-learn-preview.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('crosspath-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedFull(r){const c=await caches.open(CACHE),key=new Request(r.url,{method:'GET',credentials:'same-origin'});let res=await c.match(key);if(!res){res=await fetch(key);if(res.ok&&res.status===200)await c.put(key,res.clone());}return res;}
