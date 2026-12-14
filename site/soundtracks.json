@@ -1,0 +1,272 @@
+[
+  {
+    "id": "01",
+    "title": "City & Sky",
+    "style": "Electronic",
+    "bpm": 104,
+    "file": "music/01.mp3",
+    "duration": 37.0,
+    "credit": "Original Crosspath soundtrack"
+  },
+  {
+    "id": "02",
+    "title": "First Light",
+    "style": "Piano",
+    "bpm": 74,
+    "file": "music/02.mp3",
+    "duration": 25.9,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "03",
+    "title": "Glass Garden",
+    "style": "Ambient",
+    "bpm": 75,
+    "file": "music/03.mp3",
+    "duration": 25.6,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "04",
+    "title": "Orbit Waltz",
+    "style": "Waltz",
+    "bpm": 101,
+    "file": "music/04.mp3",
+    "duration": 21.4,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "05",
+    "title": "After the Rain",
+    "style": "Piano",
+    "bpm": 73,
+    "file": "music/05.mp3",
+    "duration": 26.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "06",
+    "title": "Quiet Workshop",
+    "style": "Lo-fi",
+    "bpm": 79,
+    "file": "music/06.mp3",
+    "duration": 24.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "07",
+    "title": "Moonlit Circuit",
+    "style": "Synthwave",
+    "bpm": 117,
+    "file": "music/07.mp3",
+    "duration": 16.4,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "08",
+    "title": "Paper Planets",
+    "style": "Piano",
+    "bpm": 85,
+    "file": "music/08.mp3",
+    "duration": 22.6,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "09",
+    "title": "Soft Landing",
+    "style": "Ambient",
+    "bpm": 83,
+    "file": "music/09.mp3",
+    "duration": 23.1,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "10",
+    "title": "Amber Avenue",
+    "style": "Lo-fi",
+    "bpm": 96,
+    "file": "music/10.mp3",
+    "duration": 20.0,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "11",
+    "title": "Blue Hour",
+    "style": "Ambient",
+    "bpm": 70,
+    "file": "music/11.mp3",
+    "duration": 27.4,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "12",
+    "title": "Little Machines",
+    "style": "Electronic",
+    "bpm": 107,
+    "file": "music/12.mp3",
+    "duration": 17.9,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "13",
+    "title": "Cloud Gardens",
+    "style": "Ambient",
+    "bpm": 67,
+    "file": "music/13.mp3",
+    "duration": 28.7,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "14",
+    "title": "Signal in the Fog",
+    "style": "Synthwave",
+    "bpm": 119,
+    "file": "music/14.mp3",
+    "duration": 16.1,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "15",
+    "title": "Sunlit Keys",
+    "style": "Piano",
+    "bpm": 79,
+    "file": "music/15.mp3",
+    "duration": 24.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "16",
+    "title": "Night Courier",
+    "style": "Synthwave",
+    "bpm": 111,
+    "file": "music/16.mp3",
+    "duration": 17.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "17",
+    "title": "Velvet Sky",
+    "style": "Lo-fi",
+    "bpm": 93,
+    "file": "music/17.mp3",
+    "duration": 20.6,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "18",
+    "title": "Warm Capacitors",
+    "style": "Electronic",
+    "bpm": 114,
+    "file": "music/18.mp3",
+    "duration": 16.8,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "19",
+    "title": "Morning Observatory",
+    "style": "Waltz",
+    "bpm": 77,
+    "file": "music/19.mp3",
+    "duration": 28.1,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "20",
+    "title": "Driftwood",
+    "style": "Piano",
+    "bpm": 70,
+    "file": "music/20.mp3",
+    "duration": 27.4,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "21",
+    "title": "Copper Clouds",
+    "style": "Ambient",
+    "bpm": 66,
+    "file": "music/21.mp3",
+    "duration": 29.1,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "22",
+    "title": "Parallel Lines",
+    "style": "Electronic",
+    "bpm": 110,
+    "file": "music/22.mp3",
+    "duration": 17.5,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "23",
+    "title": "Starlight Assembly",
+    "style": "Synthwave",
+    "bpm": 111,
+    "file": "music/23.mp3",
+    "duration": 17.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "24",
+    "title": "Aerial Sketch",
+    "style": "Waltz",
+    "bpm": 91,
+    "file": "music/24.mp3",
+    "duration": 23.7,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "25",
+    "title": "Distant Bells",
+    "style": "Ambient",
+    "bpm": 82,
+    "file": "music/25.mp3",
+    "duration": 23.4,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "26",
+    "title": "Rooftop Radio",
+    "style": "Lo-fi",
+    "bpm": 81,
+    "file": "music/26.mp3",
+    "duration": 23.7,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "27",
+    "title": "Sunday Rover",
+    "style": "Lo-fi",
+    "bpm": 88,
+    "file": "music/27.mp3",
+    "duration": 21.8,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "28",
+    "title": "Neon Orchard",
+    "style": "Synthwave",
+    "bpm": 109,
+    "file": "music/28.mp3",
+    "duration": 17.6,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "29",
+    "title": "Beyond the Ridge",
+    "style": "Electronic",
+    "bpm": 111,
+    "file": "music/29.mp3",
+    "duration": 17.3,
+    "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "30",
+    "title": "Homeward",
+    "style": "Piano",
+    "bpm": 99,
+    "file": "music/30.mp3",
+    "duration": 19.4,
+    "credit": "Original procedural composition for Crosspath"
+  }
+]

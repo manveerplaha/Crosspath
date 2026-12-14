@@ -1,0 +1,11 @@
+/music/*
+  Cache-Control: public, max-age=604800
+/media/*
+  Cache-Control: public, max-age=604800
+/index.html
+  Cache-Control: no-cache
+/sw.js
+  Cache-Control: no-cache
+
+/learn.html
+  Cache-Control: no-cache
