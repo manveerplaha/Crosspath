@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.090
+The links share a moving joint.
+
+00:00:03.090 --> 00:00:07.725
+Each angular acceleration depends on both angles and velocities.
+
+00:00:07.725 --> 00:00:10.300
+This motion is calculated numerically.

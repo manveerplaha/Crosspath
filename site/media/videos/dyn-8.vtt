@@ -1,0 +1,10 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.571
+Three linked pendulums interact through a configuration dependent inertia matrix.
+
+00:00:05.571 --> 00:00:08.357
+Each link influences the others.
+
+00:00:08.357 --> 00:00:11.700
+Their motion is calculated, not scripted.

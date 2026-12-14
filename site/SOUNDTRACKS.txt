@@ -32,3 +32,6 @@ CROSSPATH 2.0 / ORIGINAL SOUNDTRACK LIBRARY
 30 — Homeward | Piano | 99 BPM | ~19.4s
 
 All recordings created for Crosspath; no third-party samples or songs.
+
+31 — Copper Signal | Original ambient electric keys / pads | 72 BPM | 80 seconds | Default continuous soundtrack
+All original procedural synthesis; no third-party samples.
