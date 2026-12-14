@@ -268,5 +268,14 @@
     "file": "music/30.mp3",
     "duration": 19.4,
     "credit": "Original procedural composition for Crosspath"
+  },
+  {
+    "id": "31",
+    "title": "Copper Signal",
+    "style": "Ambient",
+    "bpm": 72,
+    "file": "music/copper-signal.mp3",
+    "duration": 80,
+    "credit": "Original Crosspath soundtrack"
   }
 ]
