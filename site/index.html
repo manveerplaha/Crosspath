@@ -142,6 +142,33 @@ footer{padding:16vh 7vw 8vh;background:rgba(12,11,10,.94)}footer h2{font-size:cl
 @media(max-width:640px){#cpPortfolioRoot .cp-main-cta{min-height:48px;margin-top:12px;padding:11px 14px}#cpPortfolioRoot .cp-flagship h2{font-size:clamp(40px,11.5vw,72px)}#cpPortfolioRoot .cp-flagship-stats{gap:8px}#cpPortfolioRoot .cp-flagship-stats span{font-size:9px}#cpPortfolioRoot .cp-flagship-visual figcaption{font-size:9px}#cpPortfolioRoot #hero{padding-top:80px}#cpPortfolioRoot #term{margin-bottom:0;min-height:6em}}
 @media(max-width:360px){#cpPortfolioRoot .hud .cp-learn-nav{display:none!important}}
 
+
+/* A small interactive notebook, not a replacement for the homepage. */
+#cpPortfolioRoot #orbit-bench{padding:8vh 7vw 10vh}
+#cpPortfolioRoot .cp-orbit-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);border:1px solid #403027;background:#100e0c}
+#cpPortfolioRoot .cp-orbit-copy{padding:clamp(22px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:20px}
+#cpPortfolioRoot .cp-orbit-copy h2{font-size:clamp(54px,7.2vw,120px);line-height:.9}
+#cpPortfolioRoot .cp-orbit-copy p{color:#b3ab9e;font-size:16px;line-height:1.6;max-width:40ch}
+#cpPortfolioRoot .cp-orbit-panel{min-width:0;padding:clamp(16px,2.5vw,30px);border-left:1px solid #403027;background:#14110e}
+#cpPortfolioRoot .cp-orbit-meta{display:flex;justify-content:space-between;gap:10px;color:#b3ab9e;flex-wrap:wrap}
+#cpPortfolioRoot .cp-orbit-meta strong{color:var(--a);font-weight:500}
+#cpPortfolioRoot #cpOrbitSvg{display:block;width:100%;height:auto;margin:12px 0;background:#0c0b0a;border:1px solid #32271f}
+#cpPortfolioRoot .cp-orbit-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:16px}
+#cpPortfolioRoot .cp-orbit-controls label{display:flex;flex-direction:column;gap:10px;color:#b3ab9e;font-size:12px;line-height:1.4;min-width:0}
+#cpPortfolioRoot .cp-orbit-controls input{width:100%;min-width:0;accent-color:var(--a);cursor:pointer;touch-action:pan-y;min-height:24px}
+#cpPortfolioRoot .cp-orbit-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:15px}
+#cpPortfolioRoot .cp-orbit-buttons button{min-height:44px}
+#cpPortfolioRoot .cp-orbit-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-top:1px solid #403027;padding-top:14px;margin-top:14px}
+#cpPortfolioRoot .cp-orbit-readouts span{display:block;font-size:10px;color:#b3ab9e;line-height:1.4}
+#cpPortfolioRoot .cp-orbit-readouts output{display:block;font:600 clamp(18px,2.5vw,30px) var(--B);color:var(--f);margin-top:4px;font-variant-numeric:tabular-nums}
+#cpPortfolioRoot .cp-orbit-foot{font:10px/1.6 var(--M);color:#b3ab9e;margin-top:13px}
+#cpPortfolioRoot #pv.cp-blueprint{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;padding:12px;background:#14110e!important;color:var(--f);border:1px solid var(--a);width:280px;height:182px;overflow:hidden;box-shadow:0 12px 30px #0008}
+#cpPortfolioRoot #pv.cp-blueprint svg{display:block;width:100%;height:113px;color:var(--a)}
+#cpPortfolioRoot #pv.cp-blueprint .cp-bp-name{color:var(--f);font:700 15px var(--B)}
+#cpPortfolioRoot #pv.cp-blueprint .cp-bp-label{font-size:8px;color:#b3ab9e;letter-spacing:.04em}
+@media(max-width:820px){#cpPortfolioRoot .cp-orbit-grid{grid-template-columns:1fr}#cpPortfolioRoot .cp-orbit-panel{border-left:0;border-top:1px solid #403027}}
+@media(max-width:390px){#cpPortfolioRoot .cp-orbit-controls{grid-template-columns:1fr}#cpPortfolioRoot .cp-orbit-readouts span{font-size:9px}}
+@media(hover:none),(pointer:coarse){#cpPortfolioRoot #pv.cp-blueprint{display:none!important}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="description" content="Manveer Plaha — robotics, embedded systems and Crosspath 2.0.">
 <style id="cpWorldCSS" media="not all">
@@ -308,6 +335,11 @@ html,body{width:100%;max-width:100%;height:100%;overflow:hidden;overscroll-behav
 <div class="card br"><div><small class="m">04</small><h3>Web + 3D</h3><p>Interactive 3D worlds and browser-based science simulations, including Crosspath and its Learning Centre.</p></div><div class="tags m"><span>JavaScript</span><span>Three.js</span><span>HTML / CSS</span></div></div>
 </div></section>
 
+
+<section id="orbit-bench" aria-labelledby="cpOrbitTitle"><div class="k m">[ Field note / 01 ] A little gravity</div><div class="cp-orbit-grid"><div class="cp-orbit-copy"><h2 id="cpOrbitTitle">Stay in <span class="o">orbit.</span></h2><p>Somewhere between debugging hardware and looking at the night sky, I built HabitaX. Here's a tiny piece of the physics you can play with.</p><p>Change the eccentricity and watch the planet speed up near the star. Turns out space has traffic rules too.</p><div><a class="btn" href="#habitax" data-h>Explore HabitaX ↗</a></div></div><div class="cp-orbit-panel"><div class="cp-orbit-meta m"><strong>Kepler / 01</strong><span>Interactive two-body model</span></div>
+<svg id="cpOrbitSvg" viewBox="0 0 560 340" role="img" aria-label="Animated elliptical orbit around a fixed star, with periapsis, apoapsis, and velocity vector"><defs><pattern id="cpOrbGrid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" stroke="#2c231d" stroke-width=".7" fill="none"/></pattern><radialGradient id="cpOrbStar"><stop stop-color="#fff0cc"/><stop offset=".42" stop-color="#ffb678"/><stop offset="1" stop-color="#f56b36"/></radialGradient><marker id="cpOrbArrow" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6" fill="#ece6da"/></marker></defs><rect width="560" height="340" fill="url(#cpOrbGrid)"/><path d="M20 170H540M280 20V320" stroke="#49382b" stroke-dasharray="4 6"/><g id="cpOrbScene"><ellipse id="cpOrbEllipse" cx="280" cy="170" rx="145" ry="127" stroke="#f56b36" stroke-width="1.5" fill="none"/><circle id="cpOrbSecondFocus" cy="170" r="3" stroke="#7a6555" fill="none"/><path id="cpOrbTrail" stroke="#f56b36" stroke-width="2.5" stroke-linecap="round" fill="none" opacity=".65"/><circle id="cpOrbHalo" cy="170" r="22" fill="#f56b36" opacity=".08"/><circle id="cpOrbSun" cy="170" r="9" fill="url(#cpOrbStar)"/><line id="cpOrbRadius" stroke="#c8a58d" stroke-dasharray="3 5"/><line id="cpOrbVel" stroke="#ece6da" stroke-width="1.6" marker-end="url(#cpOrbArrow)"/><circle id="cpOrbPlanet" r="5.5" fill="#ece6da" stroke="#f56b36" stroke-width="1.5"/></g><g font-family="monospace" font-size="10" fill="#b3ab9e"><text x="15" y="20">ORBIT / NORMALIZED UNITS</text><text x="15" y="324">APOAPSIS</text><text x="545" y="324" text-anchor="end">PERIAPSIS</text><text x="545" y="20" text-anchor="end" fill="#f56b36">v →</text></g></svg>
+<div class="cp-orbit-controls"><label for="cpOrbE">Eccentricity <output id="cpOrbEVal">0.48</output><input id="cpOrbE" type="range" min="0" max="0.8" step="0.01" value="0.48"></label><label for="cpOrbRate">Playback speed <output id="cpOrbRateVal">1.0×</output><input id="cpOrbRate" type="range" min="0.25" max="2" step="0.25" value="1"></label></div><div class="cp-orbit-buttons"><button type="button" class="btn" id="cpOrbPlay" data-h aria-pressed="true">Pause orbit</button><button type="button" class="btn" id="cpOrbReset" data-h>Reset</button></div><div class="cp-orbit-readouts"><div><span>Distance / a</span><output id="cpOrbDist">—</output></div><div><span>Speed / v₀</span><output id="cpOrbSpeed">—</output></div><div><span>Fastest / slowest</span><output id="cpOrbRatio">—</output></div></div><p class="cp-orbit-foot">Ideal Kepler orbit · fixed semi-major axis · test particle · v₀ = circular orbital speed. Schematic, not HabitaX observational data.</p></div></div></section>
+
 <section id="learning"><div class="k m rv">[ 04 ] Learning &amp; simulation</div><h2 class="rv" style="font-size:clamp(64px,12vw,210px)">Learn by <span class="o">building.</span></h2><p class="cp-ac-intro rv">Because “just memorize the formula” is not an explanation. Explore nine courses and thirteen engineering laboratories inside Crosspath, without leaving this page.</p><div class="cards rv cp-ac-cards"><a class="card br" href="#learn" data-h><div><small class="m">01 / LEARNING CENTRE</small><h3>Learning Centre</h3><p>JEE-oriented mathematics, physics and chemistry. Visual explanations, formulas and worked problems — from conics and wave optics to induction, vectors and ionic equilibrium.</p></div><span class="btn">Open course library ↗</span></a><a class="card br" href="#dynamics" data-h><div><small class="m">02 / ENGINEERING LAB</small><h3>Dynamics Studio</h3><p>Run coupled mechanical systems, three-body trajectories, torque-free spatial rotation and a robot arm singularity lab. Inspect actual equations, graphs and invariants.</p></div><span class="btn">Enter Dynamics Studio ↗</span></a></div><div class="cp-ac-links rv"><a class="btn" href="#rotation" data-h>Rotational motion ↗</a> <a class="btn" href="#waves" data-h>Wave optics ↗</a> <a class="btn" href="#induction" data-h>Induction ↗</a> <a class="btn" href="#vectors" data-h>3D vectors ↗</a> <a class="btn" href="#ionic" data-h>Ionic equilibrium ↗</a></div></section>
 <section id="process"><div class="k m rv">[ 06 ] Process</div><h2 class="rv" style="font-size:clamp(70px,15vw,260px)">Sketch to <span class="o">shipped.</span></h2>
 <div class="steps rv"><div><h3>Sense</h3><p>Understand the problem, its constraints and what the system needs to do.</p></div><div><h3>Design</h3><p>Sketch the mechanism, plan the electronics and design the software.</p></div><div><h3>Build</h3><p>Assemble the hardware, write the firmware and connect the pieces.</p></div><div><h3>Ship</h3><p>Test. Break. Fix. Repeat. Pretend that was the plan.</p></div></div></section>
@@ -398,9 +430,15 @@ const L=['> boot sequence ........ ok','> servos calibrated ..... ok','> vision 
 function type(){if(typed)return;typed=1;let i=0,c=0;(function t(){if(i>=L.length)return;$('#term').innerHTML=L.slice(0,i).join('\n')+(i?'\n':'')+L[i].slice(0,c)+(c<L[i].length?'▮':'');c+=2;if(c>L[i].length+2){i++;c=0}setTimeout(t,rm?0:20)})()}
 /* cursor + ui */
 let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my,down=0;
-addEventListener('pointermove',e=>{if(!window.cpPortfolioActive())return;mx=e.clientX;my=e.clientY;$('#cd').style.transform='translate('+mx+'px,'+my+'px)'});
+addEventListener('pointermove',e=>{if(!window.cpPortfolioActive())return;mx=e.clientX;my=e.clientY;$('#cd').style.transform='translate('+mx+'px,'+my+'px)';$('#pv').style.left=Math.max(8,Math.min(innerWidth-288,mx+26))+'px';$('#pv').style.top=Math.max(8,Math.min(innerHeight-190,my-90))+'px'});
 addEventListener('pointerdown',()=>{if(!window.cpPortfolioActive())return;down=1;bp(220,.15,'sawtooth')});addEventListener('pointerup',()=>down=0);
-root.addEventListener('pointerover',e=>{if(!window.cpPortfolioActive())return;const t=e.target.closest('[data-h]');$('#cr').classList.toggle('h',!!t);if(t)bp(1400,.03);const r=e.target.closest('.row'),pv=$('#pv');if(r){pv.style.background=r.dataset.c;pv.textContent=r.querySelector('h3').textContent;pv.classList.add('on')}else pv.classList.remove('on')});
+const cpBlueprints={
+'Plant Doctor':`<path d="M48 93H201L187 55H88Z M99 55V26H145V55 M108 36H135V48H108Z M151 61L171 38H195V61"/><circle cx="78" cy="100" r="16"/><circle cx="177" cy="100" r="16"/><path d="M145 37L215 21M145 37L215 51M212 21V51" stroke-dasharray="3 4"/><path d="M226 23Q249 42 226 60Q212 43 226 23Z M226 29V55"/>`,
+'HabitaX':`<ellipse cx="130" cy="61" rx="102" ry="43" transform="rotate(-15 130 61)"/><circle cx="110" cy="61" r="17" fill="currentColor" opacity=".65"/><circle cx="218" cy="41" r="7" fill="currentColor"/><path d="M12 111H90L100 121H145L155 111H248"/><path d="M110 61L218 41" stroke-dasharray="4 5"/>`,
+'IRC Forklift':`<path d="M33 85H181V100H33Z M47 85V50H127L158 85 M147 86V13H177V86 M153 23H171 M153 33H171 M153 43H171 M153 53H171 M153 63H171 M177 48H207V72H246 M177 60H196V84H246"/><circle cx="62" cy="102" r="14"/><circle cx="150" cy="102" r="14"/><path d="M190 17V39M185 23L190 17L195 23"/>`,
+'Project Squirrel':`<path d="M130 13L142 51L236 78L236 91L145 77L142 103L163 119H97L118 103L115 77L24 91V78L118 51Z"/><ellipse cx="66" cy="66" rx="24" ry="11"/><ellipse cx="194" cy="66" rx="24" ry="11"/><path d="M66 55V77M42 66H90M194 55V77M170 66H218M130 12V119" stroke-dasharray="3 4"/>`};
+function cpBlueprint(r,pv){const name=r.querySelector('h3').textContent;const art=cpBlueprints[name];if(!art){pv.textContent=name;return}if(pv.dataset.project===name)return;pv.dataset.project=name;pv.classList.add('cp-blueprint');pv.innerHTML='<span class="cp-bp-label">PROJECT / CONCEPT SKETCH</span><svg viewBox="0 0 260 135" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">'+art+'</g></svg><span class="cp-bp-name"></span>';pv.querySelector('.cp-bp-name').textContent=name;}
+root.addEventListener('pointerover',e=>{if(!window.cpPortfolioActive())return;const t=e.target.closest('[data-h]');$('#cr').classList.toggle('h',!!t);if(t)bp(1400,.03);const r=e.target.closest('.row'),pv=$('#pv');if(r){cpBlueprint(r,pv);pv.classList.add('on')}else pv.classList.remove('on')});
 $$('[data-mg]').forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.transform='translate('+(e.clientX-r.left-r.width/2)*.25+'px,'+(e.clientY-r.top-r.height/2)*.25+'px)'});el.addEventListener('pointerleave',()=>el.style.transform='')});
 $('#ib').onclick=()=>{const o=$('#ix').classList.toggle('on');$('#ib').textContent=o?'Close':'Index';bp(500)};
 $$('#ix a').forEach(a=>a.addEventListener('click',()=>{$('#ix').classList.remove('on');$('#ib').textContent='Index'}));
@@ -429,11 +467,23 @@ const gap=down?.05:.22+Math.sin(T*2)*.03;c1.position.x=lerp(c1.position.x,gap,.2
 arm.position.set(desk?3.4:0,-3.2+ts*.004,0);arm.rotation.y=-.5+prog*5;C.position.x=mxn*.8;C.lookAt(0,.8,0);dust.rotation.y=T*.02+prog;
 cv.style.opacity=Math.max(.12,1-ts/(innerHeight*.9));
 rx=lerp(rx,mx,.16);ry=lerp(ry,my,.16);$('#cr').style.transform='translate('+rx+'px,'+ry+'px)';$('#pb').style.width=prog*100+'%';
-$('#pv').style.left=(mx+26)+'px';$('#pv').style.top=(my-100)+'px';
+$('#pv').style.left=Math.max(8,Math.min(innerWidth-288,mx+26))+'px';$('#pv').style.top=Math.max(8,Math.min(innerHeight-190,my-90))+'px';
 $('#ro').textContent='X '+String(Math.round(mx)).padStart(4,'0')+'  Y '+String(Math.round(my)).padStart(4,'0')+'  SCR '+String(Math.round(prog*100)).padStart(3,'0')+'%  '+(down?'CLAW:CLOSED':'CLAW:OPEN');
 const ws=$$('.w'),a=wd.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-a.top)/(a.height+innerHeight*.35)));ws.forEach((w,i)=>w.classList.toggle('on',i<p*ws.length));
 R.render(S,C);requestAnimationFrame(f)}f();
 }catch(err){root.classList.add('cp-arm-unavailable');$('#ro').textContent='3D arm unavailable · portfolio and world controls remain active';const update=()=>{if(!window.cpPortfolioActive())return;$('#pb').style.width=(100*scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))+'%';};addEventListener('scroll',update,{passive:true});update();}
 
 })();window.cpInitialRoute();</script>
+<script>(()=>{
+const root=document.getElementById('cpPortfolioRoot'),q=id=>root.querySelector('#'+id),svg=q('cpOrbitSvg');if(!svg)return;
+const eInput=q('cpOrbE'),rate=q('cpOrbRate'),play=q('cpOrbPlay'),reduce=matchMedia('(prefers-reduced-motion:reduce)');let M=0.65,running=!reduce.matches,visible=false,last=0,raf=0;
+const A=145,cx=280,cy=170,TAU=2*Math.PI;const attr=(id,vals)=>{const n=q(id);for(const [k,v] of Object.entries(vals))n.setAttribute(k,v)};
+function ecc(m,e){m=((m%TAU)+TAU)%TAU;let E=m;for(let i=0;i<10;i++)E-=(E-e*Math.sin(E)-m)/(1-e*Math.cos(E));return E}
+function pos(m,e){const E=ecc(m,e);return [cx+A*Math.cos(E),cy-A*Math.sqrt(1-e*e)*Math.sin(E),E]}
+function draw(){const e=+eInput.value,b=A*Math.sqrt(1-e*e),[x,y,E]=pos(M,e),sun=cx+A*e,r=1-e*Math.cos(E),v=Math.sqrt(2/r-1);attr('cpOrbEllipse',{ry:b});attr('cpOrbSecondFocus',{cx:cx-A*e});attr('cpOrbSun',{cx:sun});attr('cpOrbHalo',{cx:sun});attr('cpOrbPlanet',{cx:x,cy:y});attr('cpOrbRadius',{x1:sun,y1:cy,x2:x,y2:y});const vx=-Math.sin(E)/r,vy=-Math.sqrt(1-e*e)*Math.cos(E)/r;attr('cpOrbVel',{x1:x,y1:y,x2:x+vx*26,y2:y+vy*26});let path='';for(let i=0;i<=40;i++){const [px,py]=pos(M-.66+.66*i/40,e);path+=(i?'L':'M')+px.toFixed(2)+' '+py.toFixed(2)+' '}attr('cpOrbTrail',{d:path});q('cpOrbEVal').textContent=e.toFixed(2);q('cpOrbRateVal').textContent=(+rate.value).toFixed(2).replace(/0$/,'')+'×';q('cpOrbDist').textContent=r.toFixed(2);q('cpOrbSpeed').textContent=v.toFixed(2);q('cpOrbRatio').textContent=((1+e)/(1-e)).toFixed(2)+'×'}
+function sync(){play.textContent=running?'Pause orbit':'Play orbit';play.setAttribute('aria-pressed',String(running))}
+function frame(t){raf=0;const active=visible&&running&&!document.hidden&&(!window.cpPortfolioActive||window.cpPortfolioActive());if(active){if(last)M=(M+Math.min(.05,(t-last)/1000)*TAU/12*(+rate.value))%TAU;last=t;draw()}else last=0;if(visible&&running)raf=requestAnimationFrame(frame)}
+function kick(){last=0;if(!raf&&visible&&running)raf=requestAnimationFrame(frame)}
+play.addEventListener('click',()=>{running=!running;sync();if(!running&&raf){cancelAnimationFrame(raf);raf=0}kick()});q('cpOrbReset').addEventListener('click',()=>{eInput.value='.48';rate.value='1';M=.65;draw()});[eInput,rate].forEach(n=>n.addEventListener('input',draw));new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(!visible&&raf){cancelAnimationFrame(raf);raf=0}kick()},{threshold:0}).observe(svg);draw();sync();
+})();</script>
 </body></html>
