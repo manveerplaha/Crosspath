@@ -1,4 +1,4 @@
-const CACHE='crosspath-dpad-landing-v25';const SHELL=['./','index.html','world.html','portfolio.html','learn.html','favicon.svg','favicon-16.png','favicon-32.png','apple-touch-icon.png','manifest.webmanifest','ambient.js?v=22','lesson-videos.js'];
+const CACHE='crosspath-classic-reborn-v28';const SHELL=['./','index.html','world.html','classic.html','portfolio.html','learn.html','favicon.svg','favicon-16.png','favicon-32.png','apple-touch-icon.png','manifest.webmanifest','ambient.js?v=22','lesson-videos.js'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('crosspath-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 async function cachedFull(r){const c=await caches.open(CACHE),key=new Request(r.url,{method:'GET',credentials:'same-origin'});let res=await c.match(key);if(!res){res=await fetch(key);if(res.ok&&res.status===200)await c.put(key,res.clone());}return res;}
