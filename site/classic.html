@@ -78,6 +78,20 @@ button{font:inherit}#c{background:transparent}
 @media(max-width:480px){.intro-word{font-size:clamp(36px,11.3vw,65px)}.intro-road{height:40px}.intro-content{gap:7px}}@media(max-height:350px){.intro-word{font-size:clamp(36px,10vw,80px)}.intro-road{height:34px}.intro-content{gap:4px}}
 @media(prefers-reduced-motion:reduce){#rebornIntro:before,#rebornIntro:after,.intro-content{transition:none}.intro-first{display:none}.intro-mark,#introStatus{animation:none;opacity:1}.intro-road .trace{animation:none;stroke-dashoffset:0}.intro-road .car-mark{animation:none}}
 
+
+/* Public arcade scorecard */
+.rank-actions{display:flex;width:100%;max-width:560px;justify-content:space-between;align-items:center;gap:8px;background:#100e0cea;border:1px solid #514137;border-radius:3px;padding:8px 10px;box-sizing:border-box}
+.rank-actions button,.lb-small{background:#1b1713;color:var(--fg);border:1px solid #6b5545;border-radius:3px;min-height:36px;padding:7px 10px;font:600 11px var(--mono);cursor:pointer}
+.rank-actions button:hover,.lb-small:hover{border-color:var(--acc);color:var(--acc)}.rank-actions label{display:flex;gap:7px;align-items:center;font:600 11px var(--mono);cursor:pointer}.rank-actions input{accent-color:var(--acc);width:17px;height:17px}.rank-actions [hidden],#rankedStatus[hidden],#rankedAliasRow[hidden],#lbRemove[hidden]{display:none!important}
+#rankedAliasRow{font:500 10px var(--mono);width:100%;max-width:560px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#c9b8a8;text-align:left}#rankedAlias{color:var(--fg);font-weight:700}#rankedAliasRow button{min-height:32px}#rankedStatus{font:600 12px/1.4 var(--mono);color:#e8b480;max-width:90%}
+#leaderboardDialog{box-sizing:border-box;width:min(580px,calc(100% - 24px));max-height:calc(100% - 34px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding:0;color:var(--fg);background:#100e0c;border:1px solid #795137;border-radius:4px;box-shadow:0 20px 90px #000b;overflow:auto;touch-action:pan-y}
+#leaderboardDialog::backdrop{background:#080706c9;backdrop-filter:blur(5px)}
+.lb-panel{padding:clamp(14px,4vw,26px)}.lb-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.lb-head h2{font:900 clamp(34px,8vw,56px)/.9 var(--display);margin:0;text-transform:uppercase;letter-spacing:-.035em}.lb-kicker{font:600 10px var(--mono);color:var(--acc);letter-spacing:.12em;margin:0 0 6px}
+#lbCount{font:600 11px var(--mono);color:#c4b6a6;margin:12px 0 0}.lb-info{font:500 11px/1.5 var(--mono);color:#b9aa9a;margin:8px 0 12px;min-height:1.5em}
+.lb-table{width:100%;border-collapse:collapse;font:600 13px/1.3 var(--mono);text-align:left;table-layout:fixed}.lb-table th{color:#a99b8c;font-size:10px;letter-spacing:.06em;text-transform:uppercase}.lb-table th,.lb-table td{border-bottom:1px solid #3c3027;padding:11px 7px;overflow-wrap:anywhere}.lb-table th:first-child{width:54px}.lb-table th:last-child{width:58px}.lb-table td:last-child,.lb-table th:last-child{text-align:right}.lb-table .lb-first td{color:var(--acc)}.lb-table .lb-mine{background:#f56b3618}.lb-empty{text-align:center!important;color:#b9aa9a;padding:28px 4px!important}
+.lb-footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-top:15px}.lb-footer p{font:600 11px var(--mono);margin:0;color:var(--acc)}.lb-links{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:400px){.rank-actions{padding:5px 8px}.rank-actions button,.rank-actions label{font-size:10px}.lb-table{font-size:11px}.lb-table th:first-child{width:39px}.lb-table th:last-child{width:42px}.lb-table td,.lb-table th{padding:10px 4px}}
+
 </style></head><body class="arcade-menu">
 <canvas id="c"></canvas>
 <a id="classicBack" href="index.html" class="hide">← Portfolio</a>
@@ -91,9 +105,18 @@ button{font:inherit}#c{background:transparent}
 <div class="lbl">Skin</div><div class="row" id="skn"></div></div>
 <button class="btn" id="play"><span>Start run</span><span aria-hidden="true">↗</span></button>
 <div id="arcadeSfxDock"><button type="button" id="arcadeSfx" aria-pressed="true" aria-label="Arcade sound effects">SFX ON</button></div>
+<div class="rank-actions"><label><input type="checkbox" id="rankedOpt"> Public ranked runs</label><button type="button" id="lbGarage">Leaderboard ↗</button></div>
+<div id="rankedAliasRow" hidden><span>Public nickname: <span id="rankedAlias"></span><br>Ranked scores are public.</span><button class="lb-small" id="rankedRegenerate" type="button">Change</button></div>
 <div class="k">ARROWS / WASD / SWIPE / D-PAD<br>PERSONAL BEST: <span id="mb">0</span></div></div>
 <div id="over" class="hide"><h2 id="ot">Crushed!</h2><p id="os"></p><p id="ob"></p>
-<div class="row"><button class="btn" id="again">Again</button><button class="btn alt" id="home">Garage</button></div></div>
+<p id="rankedStatus" role="status" hidden></p><div class="row"><button class="btn" id="again">Again</button><button class="btn alt" id="home">Garage</button><button type="button" class="btn alt" id="lbOver">Leaderboard</button></div></div>
+<dialog id="leaderboardDialog" aria-labelledby="lbTitle">
+ <div class="lb-panel"><div class="lb-head"><div><p class="lb-kicker">CROSSPATH / 1.0</p><h2 id="lbTitle">Leaderboard</h2></div><button type="button" class="lb-small" id="lbClose" aria-label="Close leaderboard">Close ×</button></div>
+ <p id="lbCount"></p><p class="lb-info" id="lbStatus" role="status"></p>
+ <table class="lb-table"><thead><tr><th scope="col">Rank</th><th scope="col">Nickname</th><th scope="col">Score</th></tr></thead><tbody id="lbRows"></tbody></table>
+ <div class="lb-footer"><p id="lbOwn"></p><div class="lb-links"><button class="lb-small" id="lbRefresh" type="button">Refresh</button><button class="lb-small" id="lbRemove" type="button" hidden>Remove my score</button></div></div></div>
+</dialog>
+<script src="leaderboard.js"></script>
 
 <div id="rebornIntro" role="dialog" aria-modal="true" aria-label="Crosspath Reborn introduction">
  <div class="intro-content"><div class="intro-first">Remember that road?</div><div class="intro-mark"><div class="intro-kicker">The original returns</div><div class="intro-word">Crosspath</div><div class="intro-version">1.0 <small>REBORN<br>IN 3D.</small></div>
@@ -118,7 +141,7 @@ const embedded=window.parent!==window;
 if(!embedded)document.getElementById('classicBack').classList.remove('hide');
 function returnPortfolio(e){if(embedded){e?.preventDefault();parent.postMessage({type:'crosspath-classic-close'},location.origin);}}
 document.getElementById('classicErrorBack').addEventListener('click',returnPortfolio);
-addEventListener('keydown',e=>{if(e.key==='Escape'&&embedded){e.preventDefault();returnPortfolio(e);}});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&embedded&&!window.cpLeaderboard?.isOpen()){e.preventDefault();returnPortfolio(e);}});
 try {
 const T=THREE,$=id=>document.getElementById(id),R=Math.random,rr=(a,b)=>a+R()*(b-a),cl=(v,a,b)=>Math.max(a,Math.min(b,v)),wr=a=>Math.atan2(Math.sin(a),Math.cos(a));
 let S={};try{S=JSON.parse(localStorage.getItem('rh3d')||'{}')}catch(e){}
@@ -216,12 +239,14 @@ function tex(fn,rx){const c=document.createElement('canvas');c.width=c.height=64
 const RM=new T.MeshLambertMaterial({map:tex(g=>{g.fillStyle='#3a3d45';g.fillRect(0,0,64,64);g.fillStyle='#e8e2c0';g.fillRect(8,30,24,4)},11)});
 const TM=new T.MeshLambertMaterial({map:tex(g=>{g.fillStyle='#7a736a';g.fillRect(0,0,64,64);g.fillStyle='#4b3a2a';g.fillRect(24,0,16,64);g.fillStyle='#b9c0c8';g.fillRect(0,12,64,5);g.fillRect(0,47,64,5)},46)});
 const LIT=[0xff3030,0xffd23f,0x33ff66],DIM=[0x3a1414,0x3a3414,0x143a1e],lanes={};
+const CONVOY_ROW=61,CONVOY_COUNT=14,CONVOY_SPACING=3.6,CONVOY_SPAN=CONVOY_COUNT*CONVOY_SPACING,CONVOY_SPEED=13;
 let genRow=-7,lastT='grass',run=0,maxR=0,score=0,f=0,started=false,state='menu';
 function setSig(l){const s=l.st.s;l.sig.forEach(b=>b.forEach((m,k)=>m.material.color.setHex((k==0&&s=='r')||(k==1&&s=='y')||(k==2&&s=='g')?LIT[k]:DIM[k])))}
 function addLane(i){
  let t='grass';
  if(i>2){const d=cl(i/90,0,1),r=R(),rail=i>8?.06+.08*d:0,road=.5+.25*d;t=r<rail?'rail':r<rail+road?'road':'grass';
   if(t===lastT&&run>=(t==='grass'?2:t==='rail'?1:4))t=t==='grass'?'road':'grass'}
+ if(i===CONVOY_ROW)t='road';
  if(t===lastT)run++;else{run=1;lastT=t}
  const g=new T.Group();g.position.z=-i;
  const m=new T.Mesh(G(46,.3,1),t==='road'?RM:t==='rail'?TM:L(i%2?0x62c45c:0x58b653));m.position.y=-.15;m.receiveShadow=true;g.add(m);
@@ -232,7 +257,9 @@ function addLane(i){
   const b=[0,1,2].map(k=>{const q=new T.Mesh(G(.1,.1,.06),new T.MeshBasicMaterial({color:DIM[k]}));q.position.set(sx,1.42-k*.17,-.3);g.add(q);return q});l.sig.push(b)});
  if(t==='rail')setSig(l);
  sc.add(g);lanes[i]=l;
- if(t==='road'){let x=-12;while(x<12){spawn(l,cl(i/90,0,1),x);x+=rr(5,11)}}
+ if(i===CONVOY_ROW){
+  for(let j=0;j<CONVOY_COUNT;j++){const v=veh('truck'),x=-CONVOY_SPAN/2+j*CONVOY_SPACING;v.g.position.set(x,0,0);if(l.dir<0)v.g.rotation.y=Math.PI;l.g.add(v.g);l.veh.push({g:v.g,x,sp:CONVOY_SPEED,len:v.len});}
+ }else if(t==='road'){let x=-12;while(x<12){spawn(l,cl(i/90,0,1),x);x+=rr(5,11)}}
 }
 function ensure(n){while(genRow<n)addLane(++genRow)}
 function spawn(l,d,xs){
@@ -244,6 +271,7 @@ function spawn(l,d,xs){
  l.veh.push({g:v.g,x:x0,sp:rr(sp[0],sp[1])*(1+.35*d),len:v.len,fl:v.fl});l.veh.sort((a,b)=>(b.x-a.x)*l.dir);return true;
 }
 function updLane(l,dt,d){
+ if(l.i===CONVOY_ROW){for(const v of l.veh){v.x+=v.sp*l.dir*dt;if(v.x>=CONVOY_SPAN/2)v.x-=CONVOY_SPAN;else if(v.x< -CONVOY_SPAN/2)v.x+=CONVOY_SPAN;v.g.position.x=v.x;}return;}
  if(l.t==='road'){l.tm-=dt;if(l.tm<=0)l.tm=spawn(l,d)?rr(.6,3.6)*(1-.4*d):.25;
   for(let j=0;j<l.veh.length;j++){const v=l.veh[j],ld=l.veh[j-1];let s=v.sp;
    if(ld){const gap=(ld.x-v.x)*l.dir-(ld.len+v.len)/2;if(gap<1.2&&s>ld.sp)s=Math.max(.5,ld.sp*.97)}
@@ -261,9 +289,9 @@ function mkPlayer(){if(pm)sc.remove(pm);pm=car(cfg.m,COLS[cfg.c],cfg.s).g;sc.add
 function reset(){for(const k in lanes){sc.remove(lanes[k].g);delete lanes[k]}genRow=-7;lastT='grass';run=0;ensure(26);
  P={cx:0,cr:0,x:0,z:0,hop:false,t:0,q:null,ang:Math.PI/2,rot:Math.PI/2};maxR=0;score=0;f=0;started=false;pm.scale.set(1,1,1);pm.position.set(0,0,0);pm.rotation.y=Math.PI/2;cx=0;hud()}
 function input(dx,dr){if(state!=='play')return;unlockSfx();if(P.hop)P.q=[dx,dr];else move(dx,dr)}
-function move(dx,dr){const nx=P.cx+dx,nr=P.cr+dr;if(Math.abs(nx)>7||nr<maxR-3)return;ensure(nr+20);const l=lanes[nr];if(!l||l.blk.has(nx))return;
- P.fx=P.x;P.fz=P.z;P.tx=nx;P.tz=-nr;P.t=0;P.hop=true;P.cx=nx;P.cr=nr;P.ang=dr>0?Math.PI/2:dr<0?-Math.PI/2:dx>0?0:Math.PI;started=true;arcadeSound('hop',dr);if(nr>maxR){maxR=nr;score=nr;if(score>best){best=score;S.best=best;sv()}if(score%10===0)arcadeSound('milestone');hud()}}
-function die(msg){if(state!=='play')return;state='dead';P.q=null;P.hop=false;arcadeSound('end');$('classicPad').classList.add('hide');pm.scale.set(1.25,.12,1.25);pm.position.y=0;
+function move(dx,dr){if(state!=='play')return;const nx=P.cx+dx,nr=P.cr+dr;if(Math.abs(nx)>7||nr<maxR-3||nr>CONVOY_ROW)return;ensure(nr+20);const l=lanes[nr];if(!l||l.blk.has(nx))return;
+ P.fx=P.x;P.fz=P.z;P.tx=nx;P.tz=-nr;P.t=0;P.hop=true;P.cx=nx;P.cr=nr;P.ang=dr>0?Math.PI/2:dr<0?-Math.PI/2:dx>0?0:Math.PI;started=true;arcadeSound('hop',dr);if(nr>maxR&&nr<CONVOY_ROW){maxR=nr;score=nr;if(score>best){best=score;S.best=best;sv()}if(score%10===0)arcadeSound('milestone');hud()}}
+function die(msg){if(state!=='play')return;state='dead';P.q=null;P.hop=false;arcadeSound('end');window.cpLeaderboard?.finishRun(score);$('classicPad').classList.add('hide');pm.scale.set(1.25,.12,1.25);pm.position.y=0;
  if(score>best){best=score;S.best=best;sv()}setTimeout(()=>{$('ot').textContent=msg;$('os').textContent='Score: '+score;$('ob').textContent='Best: '+best;$('over').classList.remove('hide')},650)}
 function hud(){$('sc').textContent=score;$('bs').textContent='BEST '+best}
 /* ---------- environment ---------- */
@@ -295,7 +323,7 @@ function update(dt){
  if(state==='menu'){pm.rotation.y+=dt*.6;const a=T0*.45;dP=new T.Vector3(Math.sin(a)*3.8,1.9,Math.cos(a)*3.8);dL=new T.Vector3(0,.4,0)}
  else{
   if(P.hop){P.t+=dt/.13;const u=Math.min(1,P.t);P.x=P.fx+(P.tx-P.fx)*u;P.z=P.fz+(P.tz-P.fz)*u;pm.position.set(P.x,Math.sin(u*Math.PI)*.45,P.z);
-   if(u>=1){P.hop=false;pm.position.y=0;if(P.q){const q=P.q;P.q=null;move(q[0],q[1])}}}
+   if(u>=1){P.hop=false;pm.position.y=0;if(P.cr===CONVOY_ROW){die('Crushed!');}else if(P.q){const q=P.q;P.q=null;move(q[0],q[1])}}}
   if(state==='play'){P.rot+=wr(P.ang-P.rot)*Math.min(1,dt*20);pm.rotation.y=P.rot;
    const l=lanes[Math.round(-P.z)];if(l)for(const v of l.veh)if(Math.abs(v.x-P.x)<v.len/2+.32){die(l.t==='rail'?'Hit by a train!':'Crushed!');break}
    const Pr=-P.z;f+=(Math.max(Pr,f)-f)*Math.min(1,dt*3);if(started)f+=(.12+.3*d)*dt;if(Pr<f-5.5)die('Too slow!')}
@@ -313,10 +341,10 @@ function build(){
  $('mb').textContent=best;
 }
 function pick(){S.cfg=cfg;sv();mkPlayer();pm.rotation.y=0;build()}
-function play(){if(window.cpRebornIntro?.active)return;unlockSfx();dockSfx(false);$('menu').classList.add('hide');$('ttl').classList.add('hide');$('over').classList.add('hide');$('hud').classList.remove('hide');reset();state='play';$('classicPad').classList.remove('hide')}
-function home(){state='menu';dockSfx(true);$('classicPad').classList.add('hide');$('over').classList.add('hide');$('hud').classList.add('hide');$('menu').classList.remove('hide');$('ttl').classList.remove('hide');reset();build()}
+function play(){if(window.cpRebornIntro?.active)return;unlockSfx();dockSfx(false);$('menu').classList.add('hide');$('ttl').classList.add('hide');$('over').classList.add('hide');$('hud').classList.remove('hide');reset();state='play';window.cpLeaderboard?.startRun();$('classicPad').classList.remove('hide')}
+function home(){window.cpLeaderboard?.abandon();state='menu';dockSfx(true);$('classicPad').classList.add('hide');$('over').classList.add('hide');$('hud').classList.add('hide');$('menu').classList.remove('hide');$('ttl').classList.remove('hide');reset();build()}
 $('play').onclick=play;$('again').onclick=play;$('home').onclick=home;
-addEventListener('keydown',e=>{const k=e.key.toLowerCase(),m={arrowup:[0,1],w:[0,1],arrowdown:[0,-1],s:[0,-1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],' ':[0,1]}[k];
+addEventListener('keydown',e=>{if(window.cpLeaderboard?.isOpen())return;const k=e.key.toLowerCase(),m={arrowup:[0,1],w:[0,1],arrowdown:[0,-1],s:[0,-1],arrowleft:[-1,0],a:[-1,0],arrowright:[1,0],d:[1,0],' ':[0,1]}[k];
  if(m){if(k===' '&&e.target instanceof Element&&e.target.closest('button,a'))return;e.preventDefault();if(state==='play')input(m[0],m[1]);else if(k===' '&&state==='menu')play()}});
 let ts=null;const cv=$('c');
 cv.addEventListener('touchstart',e=>{ts=[e.touches[0].clientX,e.touches[0].clientY]},{passive:true});
