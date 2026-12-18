@@ -13,8 +13,11 @@ function nickname(id) {
 const digest = privateKey => createHash('sha256').update(privateKey).digest('hex');
 const json = (body, status=200) => Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 function config() {
-  const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
+  const [url, token] = [
+    [process.env.LEAD_KV_REST_API_URL, process.env.LEAD_KV_REST_API_TOKEN],
+    [process.env.UPSTASH_REDIS_REST_URL, process.env.UPSTASH_REDIS_REST_TOKEN],
+    [process.env.KV_REST_API_URL, process.env.KV_REST_API_TOKEN]
+  ].find(([url, token]) => url && token) || [];
   const secret = process.env.CROSSPATH_LEADERBOARD_SECRET;
   return url && token && secret && secret.length>=32 ? {url, token, secret} : null;
 }
