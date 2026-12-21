@@ -4,5 +4,13 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": false
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "/maintenance.html",
+      "headers": {
+        "Cache-Control": "no-store, max-age=0"
+      }
+    }
+  ]
 }
