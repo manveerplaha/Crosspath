@@ -5,7 +5,7 @@ const NAMES_A = ['Copper','Amber','Turbo','Neon','Solar','Orbit','Pixel','Crimso
 const NAMES_B = ['Falcon','Rover','Comet','Circuit','Fox','Nova','Bolt','Pilot','Hawk','Drift','Rocket','Viper'];
 const ID = /^[0-9a-f]{64}$/;
 const SESSION_AGE = 2 * 60 * 60 * 1000;
-const TRACK_ROWS = 61;
+const TRACK_ROWS = 101;
 function nickname(id) {
   return NAMES_A[parseInt(id.slice(0,2),16)%NAMES_A.length] +
     NAMES_B[parseInt(id.slice(2,4),16)%NAMES_B.length] + '-' + id.slice(4,10).toUpperCase();
