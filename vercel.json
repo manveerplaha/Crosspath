@@ -4,5 +4,20 @@
   "buildCommand": "",
   "installCommand": "",
   "outputDirectory": "site",
-  "cleanUrls": false
+  "cleanUrls": false,
+  "functions": {
+    "api/jarvis.mjs": {
+      "includeFiles": "jarvis-app/**"
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/jarvis",
+      "destination": "/api/jarvis"
+    },
+    {
+      "source": "/jarvis/:asset*",
+      "destination": "/api/jarvis?asset=:asset*"
+    }
+  ]
 }
